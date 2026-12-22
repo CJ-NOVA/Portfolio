@@ -14,10 +14,7 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid #fff;outline-offset:3px}
 .wrap{max-width:1160px;margin:auto;padding:0 20px}
 header{position:relative;z-index:2;padding-top:30px;padding-bottom:50px;display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}header h1{font-size:26px}header p{color:var(--mute);max-width:520px;margin:6px 0 0}
-#dc{display:flex;gap:14px;align-items:center;background:var(--card);padding:12px 20px 12px 12px;border-radius:14px;box-shadow:0 6px 0 #5865f2;text-decoration:none}#dc[hidden]{display:none}#dc:hover{transform:translateY(-2px)}
-.av{position:relative;width:56px;height:56px;border-radius:50%;background:#5865f2;display:grid;place-items:center;font:800 18px Unbounded,sans-serif}
-.av img{width:100%;height:100%;border-radius:50%}.av i{position:absolute;right:0;bottom:0;width:16px;height:16px;border-radius:50%;border:3px solid var(--card);background:#80848e}
-#dc b{display:block}#dc small{color:var(--mute)}
+#contact{display:flex;gap:10px;flex-wrap:wrap}#contact a{background:var(--card);padding:9px 18px;border-radius:8px;border-bottom:4px solid #5865f2;font-weight:600;text-decoration:none}
 .wall{transform:rotate(-3deg) scale(1.05);overflow:hidden;padding:14px 0}
 .belt{display:flex;gap:14px;width:max-content;animation:slide 40s linear infinite}.wall:hover .belt{animation-play-state:paused}
 .belt button{border:0;padding:0;width:240px;aspect-ratio:16/9;background:var(--card);border-bottom:6px solid var(--c);border-radius:10px;overflow:hidden}
@@ -44,7 +41,7 @@ footer{padding:60px 0 40px;display:flex;gap:18px;flex-wrap:wrap}
 </style>
 </head>
 <body>
-<header class="wrap"><div><h1 id="who"></h1><p id="tagline"></p></div><a id="dc" target="_blank" rel="noopener" hidden></a></header>
+<header class="wrap"><div><h1 id="who"></h1><p id="tagline"></p></div><div id="contact"></div></header>
 <div class="wall" id="wall"></div>
 <div class="wrap"><nav id="nav" aria-label="Categories"></nav><main id="app"></main><footer id="foot"></footer></div>
 <dialog id="box" aria-label="Player"><div id="stage"></div><div class="ctl"><b id="name"></b><button data-go="-1">Previous</button><button data-go="1">Next</button><button data-close>Close</button></div></dialog>
@@ -57,20 +54,6 @@ const medal=u=>{const m=(u||"").match(/medal\.tv\/.*?clips?\/([\w-]+)(\?.*)?/);r
 const cover=v=>v.cover||(yt(v.url)?`https://i.ytimg.com/vi/${yt(v.url)}/hqdefault.jpg`:"");
 const art=v=>cover(v)?`<img src="${cover(v)}" alt="" loading="lazy">`:medal(v.url)?`<iframe class="still" src="${medal(v.url)}${medal(v.url).includes("?")?"&":"?"}autoplay=0&muted=1&loop=0&cta=0" loading="lazy" tabindex="-1" title="${v.t}"></iframe>`:"▶";
 const embed=(id,extra)=>`https://www.youtube.com/embed/${id}?autoplay=1&rel=0${extra}`;
-// Live name, avatar and status come from Lanyard; without it the card is still a working link
-function discord(site){
-  const url=site.discord,id=(url||"").match(/users\/(\d+)/)?.[1];if(!id)return;
-  const card=$("#dc");card.href=url;card.hidden=false;
-  const draw=(name,sub,img,color)=>{card.innerHTML=`<span class="av">${img?`<img src="${img}" alt="">`:"DC"}${color?`<i style="background:${color}"></i>`:""}</span><span><b></b><small></small></span>`;
-    card.querySelector("b").textContent=name;card.querySelector("small").textContent=sub};
-  draw(site.name,"Message me on Discord");
-  const load=()=>fetch(`https://api.lanyard.rest/v1/users/${id}`).then(r=>r.json()).then(({success,data})=>{
-    if(!success)return;const u=data.discord_user,st=data.discord_status;
-    const [label,color]={online:["Online","#23a55a"],idle:["Away","#f0b232"],dnd:["Do not disturb","#f23f43"]}[st]||["Offline","#80848e"];
-    draw(u.global_name||u.username,`@${u.username}, ${label.toLowerCase()}`,u.avatar&&`https://cdn.discordapp.com/avatars/${u.id}/${u.avatar}.png?size=128`,color);
-  }).catch(()=>{});
-  load();setInterval(load,60000);
-}
 function show(id){
   const list=CATS.filter(c=>!id||c.id===id);
   $("#app").innerHTML=list.map(c=>`<section style="--c:${c.color||"#ffc933"}"><h2>${c.title}</h2><p>${c.desc||""}</p>
@@ -107,7 +90,7 @@ $("#app").addEventListener("mousemove",e=>{const t=e.target.closest(".tile");if(
 fetch("data.json").then(r=>{if(!r.ok)throw Error("HTTP "+r.status);return r.json()}).then(({site,categories})=>{
   CATS=categories.filter(c=>c.videos&&c.videos.length);
   CATS.forEach(c=>c.videos.forEach(v=>{v.i=ITEMS.push(v)-1;v.color=c.color}));
-  document.title=site.name+" portfolio";$("#who").textContent=site.name;discord(site);$("#tagline").textContent=site.tagline||"";
+  document.title=site.name+" portfolio";$("#who").textContent=site.name;$("#contact").innerHTML=(site.contact||[]).map(c=>`<a href="${c.href}" target="_blank" rel="noopener">${c.label}</a>`).join("");$("#tagline").textContent=site.tagline||"";
   const strip=ITEMS.map(v=>`<button data-i="${v.i}" aria-label="${v.t}" style="--c:${v.color||"#ffc933"}">${art(v)}</button>`).join("");
   $("#wall").innerHTML=`<div class="belt">${strip}${strip}</div>`;
   $("#nav").innerHTML=`<button data-id="">Everything</button>`+CATS.map(c=>`<button data-id="${c.id}" style="--c:${c.color||"#ffc933"}">${c.title}</button>`).join("");
