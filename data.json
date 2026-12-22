@@ -7,7 +7,8 @@
         "label": "YouTube",
         "href": "https://www.youtube.com/@dokaepi"
       }
-    ]
+    ],
+    "headline": "Roblox systems you can watch"
   },
   "categories": [
     {
@@ -40,18 +41,9 @@
           "t": "Car kills on hit",
           "note": "Kill part that only activates at high speed.",
           "url": "https://youtu.be/HWKbr1tZSLE"
-        },
-        {
-          "t": "Decent combo system + finisher move",
-          "note": "No parry, M1 chain ending in a finisher.",
-          "url": ""
-        },
-        {
-          "t": "Teleport and hit",
-          "note": "Flashstep-style move, VFX-ready.",
-          "url": ""
         }
-      ]
+      ],
+      "color": "#ff6b5e"
     },
     {
       "id": "movement",
@@ -73,13 +65,9 @@
           "t": "Jetpack system",
           "note": "Jetpack flight.",
           "url": "https://medal.tv/games/roblox-studio/clips/nOt51mcUa-pubebAD?invite=cr-MSxleWcsNDY5NDYyMDQ5"
-        },
-        {
-          "t": "Flying system, Aetherfall-style",
-          "note": "Recreation of a battlegrounds flight feel.",
-          "url": ""
         }
-      ]
+      ],
+      "color": "#48c6ff"
     },
     {
       "id": "vfx",
@@ -101,7 +89,8 @@
           "note": "Quick projectile effect.",
           "url": "https://youtu.be/eweQsT6Zbh8"
         }
-      ]
+      ],
+      "color": "#c792ff"
     },
     {
       "id": "animation",
@@ -118,29 +107,8 @@
           "note": "Character animations for R6 rigs.",
           "url": "https://youtu.be/G7Mq9fU46Zs"
         }
-      ]
-    },
-    {
-      "id": "ui",
-      "title": "UI",
-      "desc": "Inventory and equipment interfaces.",
-      "skills": [
-        "Layout",
-        "Inventory",
-        "Data display"
       ],
-      "videos": [
-        {
-          "t": "Grid layout inventory UI",
-          "note": "Item grid with selection.",
-          "url": ""
-        },
-        {
-          "t": "Basic gear display",
-          "note": "Shows the active sword and armor.",
-          "url": ""
-        }
-      ]
+      "color": "#ffc933"
     },
     {
       "id": "mechanics",
@@ -156,6 +124,26 @@
           "t": "Working speargun",
           "note": "Built for a spearfishing game.",
           "url": "https://youtu.be/C4XpFdsoB5A"
+        }
+      ],
+      "color": "#43e0a8"
+    },
+    {
+      "id": "beyond",
+      "title": "Beyond Roblox",
+      "desc": "Things built outside Studio.",
+      "color": "#ff8fc7",
+      "skills": [
+        "HTML5 canvas",
+        "JavaScript",
+        "Android"
+      ],
+      "videos": [
+        {
+          "t": "Outsmart the Pathfinder",
+          "note": "A storybook maze chase. Play it right here.",
+          "game": "games/outsmart.html",
+          "cover": "games/outsmart.jpg"
         }
       ]
     }
