@@ -27,7 +27,7 @@ section{padding:36px 0 10px}section h2{font-size:clamp(24px,4vw,40px);border-lef
 .tile{border:0;padding:0;text-align:left;background:var(--card);border-radius:14px;overflow:hidden;box-shadow:0 8px 0 var(--c);transition:transform .15s}
 .tile:hover{transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-4px)}
 .shot{display:grid;place-items:center;position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,var(--c),#23275a);overflow:hidden;font-size:42px}
-.shot img,.shot iframe,.belt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;pointer-events:none}
+.shot img,.shot iframe,.belt img,.belt iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;pointer-events:none}
 .belt button{position:relative}
 .tile h3{font-size:16px;margin:14px 16px 4px}.tile p{margin:0 16px 16px;color:var(--mute);font-size:14px}
 dialog{border:0;border-radius:16px;padding:14px;background:var(--card);color:var(--ink);width:min(1000px,96vw)}
@@ -51,7 +51,7 @@ let CATS=[],ITEMS=[],now=0,timer;
 const yt=u=>((u||"").match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/)||[])[1];
 const medal=u=>{const m=(u||"").match(/medal\.tv\/.*?clips?\/([\w-]+)(\?.*)?/);return m?`https://medal.tv/clip/${m[1]}${m[2]||""}`:""};
 const cover=v=>v.cover||(yt(v.url)?`https://i.ytimg.com/vi/${yt(v.url)}/hqdefault.jpg`:"");
-const art=v=>cover(v)?`<img src="${cover(v)}" alt="" loading="lazy">`:"▶";
+const art=v=>cover(v)?`<img src="${cover(v)}" alt="" loading="lazy">`:medal(v.url)?`<iframe class="still" src="${medal(v.url)}${medal(v.url).includes("?")?"&":"?"}autoplay=0&muted=1&loop=0&cta=0" loading="lazy" tabindex="-1" title="${v.t}"></iframe>`:"▶";
 const embed=(id,extra)=>`https://www.youtube.com/embed/${id}?autoplay=1&rel=0${extra}`;
 function show(id){
   const list=CATS.filter(c=>!id||c.id===id);
@@ -68,7 +68,7 @@ function open_(i){
   $("#stage").innerHTML=`<iframe src="${src}" title="${v.t}" allow="autoplay; fullscreen; encrypted-media" allowfullscreen></iframe>`+(medal(v.url)?`<a href="${v.url}" target="_blank" rel="noopener">Open on Medal</a>`:"");
   if(!box.open)box.showModal();return true;
 }
-function stopPreview(){clearTimeout(timer);document.querySelectorAll(".shot iframe").forEach(f=>f.remove())}
+function stopPreview(){clearTimeout(timer);document.querySelectorAll(".shot iframe:not(.still)").forEach(f=>f.remove())}
 box.addEventListener("close",()=>$("#stage").innerHTML="");
 box.addEventListener("click",e=>{
   if(e.target===box||e.target.closest("[data-close]"))return box.close();
