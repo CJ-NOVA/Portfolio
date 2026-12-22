@@ -78,6 +78,11 @@ footer a{color:var(--fg);border-bottom:1px solid var(--acc)}
 .view{animation:in .45s ease both}
 @keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.view{animation:none}.row::before,.row .t{transition:none}}
+.thumb{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:#000;cursor:pointer;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s,opacity .35s}
+.thumb span{position:absolute;inset:0;margin:auto;width:64px;height:64px;display:grid;place-items:center;background:var(--acc);color:var(--accfg);font-size:22px}
+.thumb:hover img,.thumb:focus-visible img{transform:scale(1.04);opacity:.75}
+.card:first-child:not(:only-child){grid-column:1/-1}
 </style>
 </head>
 <body>
@@ -120,7 +125,7 @@ function cat(id){
   const cards = c.videos.map((v,j)=>{
     const id = ytId(v.url);
     const media = id
-      ? `<iframe src="https://www.youtube.com/embed/${id}?rel=0&modestbranding=1" title="${v.t}" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`
+      ? `<button class="thumb" data-yt="${id}" aria-label="Play ${v.t}"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy"><span>▶</span></button>`
       : v.url
       ? `<a class="ph" href="${v.url}" target="_blank" rel="noopener">▶ Watch clip</a>`
       : `<div class="ph">Video coming soon</div>`;
@@ -144,6 +149,17 @@ function route(){
   nav.querySelectorAll("a[data-id]").forEach(a=>a.classList.toggle("on",a.dataset.id===id));
   window.scrollTo(0,0);
 }
+// load a player only when a thumbnail is clicked, and stop any other one
+let playing=null;
+app.addEventListener("click",e=>{
+  const b=e.target.closest(".thumb"); if(!b) return;
+  if(playing) playing.frame.replaceWith(playing.button);
+  const f=document.createElement("iframe");
+  f.src=`https://www.youtube.com/embed/${b.dataset.yt}?autoplay=1&rel=0`;
+  f.title=b.getAttribute("aria-label");
+  f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen=true;
+  b.replaceWith(f); playing={frame:f,button:b};
+});
 fetch("data.json")
   .then(r => { if(!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
   .then(data => {
