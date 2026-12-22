@@ -49,6 +49,7 @@ footer{padding:60px 0 40px;display:flex;gap:18px;flex-wrap:wrap}
 const $=s=>document.querySelector(s),box=$("#box");
 let CATS=[],ITEMS=[],now=0,timer;
 const yt=u=>((u||"").match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/)||[])[1];
+const medal=u=>{const m=(u||"").match(/medal\.tv\/.*?clips?\/([\w-]+)(\?.*)?/);return m?`https://medal.tv/clip/${m[1]}${m[2]||""}`:""};
 const cover=v=>v.cover||(yt(v.url)?`https://i.ytimg.com/vi/${yt(v.url)}/hqdefault.jpg`:"");
 const art=v=>cover(v)?`<img src="${cover(v)}" alt="" loading="lazy">`:"▶";
 const embed=(id,extra)=>`https://www.youtube.com/embed/${id}?autoplay=1&rel=0${extra}`;
@@ -61,9 +62,10 @@ function show(id){
 }
 function open_(i){
   now=(i+ITEMS.length)%ITEMS.length;const v=ITEMS[now],id=yt(v.url);
-  if(!id&&!v.game){window.open(v.url,"_blank","noopener");return false}
+  const src=v.game||(id?embed(id,""):medal(v.url));
+  if(!src){window.open(v.url,"_blank","noopener");return false}
   stopPreview();box.className=v.game?"game":"";$("#name").textContent=v.t;
-  $("#stage").innerHTML=`<iframe src="${v.game||embed(id,"")}" title="${v.t}" allow="autoplay; fullscreen; encrypted-media" allowfullscreen></iframe>`;
+  $("#stage").innerHTML=`<iframe src="${src}" title="${v.t}" allow="autoplay; fullscreen; encrypted-media" allowfullscreen></iframe>`+(medal(v.url)?`<a href="${v.url}" target="_blank" rel="noopener">Open on Medal</a>`:"");
   if(!box.open)box.showModal();return true;
 }
 function stopPreview(){clearTimeout(timer);document.querySelectorAll(".shot iframe").forEach(f=>f.remove())}
@@ -71,7 +73,7 @@ box.addEventListener("close",()=>$("#stage").innerHTML="");
 box.addEventListener("click",e=>{
   if(e.target===box||e.target.closest("[data-close]"))return box.close();
   const step=+e.target.dataset.go;if(!step)return;
-  let i=now+step;while(true){const v=ITEMS[(i+ITEMS.length)%ITEMS.length];if(yt(v.url)||v.game)break;i+=step}open_(i);
+  let i=now+step;while(true){const v=ITEMS[(i+ITEMS.length)%ITEMS.length];if(yt(v.url)||medal(v.url)||v.game)break;i+=step}open_(i);
 });
 addEventListener("keydown",e=>{if(box.open&&(e.key==="ArrowLeft"||e.key==="ArrowRight"))box.querySelector(`[data-go="${e.key==="ArrowLeft"?-1:1}"]`).click()});
 document.addEventListener("click",e=>{const t=e.target.closest("[data-i]");if(t)open_(+t.dataset.i)});
