@@ -1,0 +1,163 @@
+{
+  "site": {
+    "name": "The_Novalist",
+    "tagline": "Roblox scripter. I build combat, movement and effects that feel good to play.",
+    "contact": [
+      {
+        "label": "YouTube",
+        "href": "https://www.youtube.com/@dokaepi"
+      }
+    ]
+  },
+  "categories": [
+    {
+      "id": "combat",
+      "title": "Combat",
+      "desc": "Hit detection, combo chains, finishers and character moves.",
+      "skills": [
+        "Hitboxes",
+        "Combos",
+        "State handling",
+        "Damage"
+      ],
+      "videos": [
+        {
+          "t": "Noro Kagune showcase",
+          "note": "Kagune ability showcase.",
+          "url": "https://youtu.be/YKuMIgnAq3A"
+        },
+        {
+          "t": "Enhanced combat system",
+          "note": "Hand-to-hand combat with blocking.",
+          "url": "https://youtu.be/YClc8PoqyWA"
+        },
+        {
+          "t": "Sucrose: Normal attacks",
+          "note": "Genshin-inspired attack set.",
+          "url": "https://youtu.be/tXnPTh3HiXI"
+        },
+        {
+          "t": "Car kills on hit",
+          "note": "Kill part that only activates at high speed.",
+          "url": "https://youtu.be/HWKbr1tZSLE"
+        },
+        {
+          "t": "Decent combo system + finisher move",
+          "note": "No parry, M1 chain ending in a finisher.",
+          "url": ""
+        },
+        {
+          "t": "Teleport and hit",
+          "note": "Flashstep-style move, VFX-ready.",
+          "url": ""
+        }
+      ]
+    },
+    {
+      "id": "movement",
+      "title": "Movement",
+      "desc": "Flight and traversal systems tuned for feel.",
+      "skills": [
+        "Physics",
+        "Camera",
+        "Input",
+        "Polish"
+      ],
+      "videos": [
+        {
+          "t": "FlyBall flying system",
+          "note": "Character turns invisible inside a welded ball, flown with velocity.",
+          "url": "https://youtu.be/VgMNVwQ-PEA"
+        },
+        {
+          "t": "Jetpack system",
+          "note": "Jetpack flight.",
+          "url": "https://medal.tv/games/roblox-studio/clips/nOt51mcUa-pubebAD?invite=cr-MSxleWcsNDY5NDYyMDQ5"
+        },
+        {
+          "t": "Flying system, Aetherfall-style",
+          "note": "Recreation of a battlegrounds flight feel.",
+          "url": ""
+        }
+      ]
+    },
+    {
+      "id": "vfx",
+      "title": "VFX",
+      "desc": "Particles, meshes and tweens that sell the impact.",
+      "skills": [
+        "Particles",
+        "Tweens",
+        "Meshes"
+      ],
+      "videos": [
+        {
+          "t": "Black hole VFX",
+          "note": "Layered rings, pull and flash.",
+          "url": "https://youtu.be/rBjfeuIQXPA"
+        },
+        {
+          "t": "Arrow VFX",
+          "note": "Quick projectile effect.",
+          "url": "https://youtu.be/eweQsT6Zbh8"
+        }
+      ]
+    },
+    {
+      "id": "animation",
+      "title": "Animation",
+      "desc": "Character animation for R6 rigs.",
+      "skills": [
+        "R6",
+        "Blender",
+        "Rigging"
+      ],
+      "videos": [
+        {
+          "t": "Animations showcase",
+          "note": "Character animations for R6 rigs.",
+          "url": "https://youtu.be/G7Mq9fU46Zs"
+        }
+      ]
+    },
+    {
+      "id": "ui",
+      "title": "UI",
+      "desc": "Inventory and equipment interfaces.",
+      "skills": [
+        "Layout",
+        "Inventory",
+        "Data display"
+      ],
+      "videos": [
+        {
+          "t": "Grid layout inventory UI",
+          "note": "Item grid with selection.",
+          "url": ""
+        },
+        {
+          "t": "Basic gear display",
+          "note": "Shows the active sword and armor.",
+          "url": ""
+        }
+      ]
+    },
+    {
+      "id": "mechanics",
+      "title": "Mechanics",
+      "desc": "Gameplay features built for specific games.",
+      "skills": [
+        "Tools",
+        "Gameplay",
+        "Game logic"
+      ],
+      "videos": [
+        {
+          "t": "Working speargun",
+          "note": "Built for a spearfishing game.",
+          "url": "https://youtu.be/C4XpFdsoB5A"
+        }
+      ]
+    }
+  ]
+}
