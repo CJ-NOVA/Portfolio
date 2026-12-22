@@ -4,11 +4,14 @@
     "tagline": "Roblox scripter. I build combat, movement and effects that feel good to play.",
     "contact": [
       {
+        "label": "Discord",
+        "href": "https://discord.com/users/876023469328961596"
+      },
+      {
         "label": "YouTube",
         "href": "https://www.youtube.com/@dokaepi"
       }
-    ],
-    "discord": "https://discord.com/users/876023469328961596"
+    ]
   },
   "categories": [
     {
